@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================
+   DESIGN TOKENS
+   Dark is the default register (engineering-tool aesthetic).
+   Light is a fully-designed alternate, not an inverted afterthought.
+   ========================================================== */
+:root {
+  --bg: 10 10 12;              /* #0A0A0C */
+  --bg-elevated: 19 19 22;     /* #131316 */
+  --bg-card: 23 23 27;         /* #17171B */
+  --border: 35 35 39;          /* #232327 */
+  --text: 244 244 246;         /* #F4F4F6 */
+  --text-secondary: 154 154 162; /* #9A9AA2 */
+  --text-tertiary: 97 97 104;  /* #616168 */
+  --accent: 91 124 250;        /* #5B7CFA */
+  --accent-strong: 123 151 255;/* #7B97FF */
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+html.light {
+  --bg: 250 250 251;           /* #FAFAFB */
+  --bg-elevated: 255 255 255;
+  --bg-card: 255 255 255;
+  --border: 231 231 234;       /* #E7E7EA */
+  --text: 16 16 18;            /* #101012 */
+  --text-secondary: 88 88 95;  /* #58585F */
+  --text-tertiary: 134 134 140;/* #86868C */
+  --accent: 61 90 224;         /* #3D5AE0 */
+  --accent-strong: 45 70 200;
+  color-scheme: light;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.25);
+  color: rgb(var(--text));
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--text-tertiary)); }
+
+/* Focus visibility — accessibility floor */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================
+   UTILITY / SIGNATURE CLASSES
+   ========================================================== */
+
+/* Terminal-style eyebrow label, used consistently as the
+   section identifier motif throughout the site. */
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: rgb(var(--accent));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: rgb(var(--accent));
+  display: inline-block;
+}
+
+/* Faint schematic grid used only behind the hero, kept subtle
+   so it reads as texture, never as decoration or "hacker" cliche. */
+.grid-veil {
+  background-image:
+    linear-gradient(to right, rgb(var(--border) / 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border) / 0.5) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 60% 30%, black 10%, transparent 75%);
+}
+
+.card {
+  background: rgb(var(--bg-card));
+  border: 1px solid rgb(var(--border));
+  border-radius: 14px;
+}
+
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Custom cursor (desktop only, applied via JS root class) */
+.cursor-enabled, .cursor-enabled a, .cursor-enabled button {
+  cursor: none;
+}
+
+.no-scroll { overflow: hidden; height: 100vh; }
