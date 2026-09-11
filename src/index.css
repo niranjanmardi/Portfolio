@@ -153,3 +153,20 @@ body {
 @keyframes core-float { 0%, 100% { transform: translateY(0) rotateZ(0deg); } 50% { transform: translateY(-14px) rotateZ(2deg); } } @keyframes cage-turn { to { transform: rotateX(60deg) rotateZ(405deg); } } @keyframes orbit-one { to { transform: rotateX(68deg) rotateZ(378deg); } } @keyframes orbit-two { to { transform: rotateY(72deg) rotateZ(-388deg); } } @keyframes orbit-three { to { transform: rotateX(75deg) rotateY(372deg); } }
 @media (max-width: 1023px) { .hero-visual { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-visual, .core-scene, .core-cage, .orbit { animation: none; } }
+
+/* Resume case-study panel */
+.resume-panel {
+  border: 1px solid rgb(var(--border));
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgb(var(--bg-elevated)), rgb(var(--bg-card)) 60%, rgb(var(--accent) / 0.08));
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.18);
+}
+.resume-row {
+  border: 1px solid rgb(var(--border));
+  border-radius: 12px;
+  background: rgb(var(--bg) / 0.34);
+  transition: border-color 0.35s var(--ease-out), background-color 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+.resume-row:hover { border-color: rgb(var(--accent) / 0.5); background: rgb(var(--accent) / 0.06); }
+@media (prefers-reduced-motion: reduce) { .resume-row { transition: none; } }
+
