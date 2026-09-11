@@ -17,7 +17,13 @@ export const profile = {
   phone: '+91 8056318339',
   github: 'https://github.com/niranjanmardi',
   linkedin: 'https://www.linkedin.com/in/niranjanv-cybersec/',
-  resumeUrl: '/resume-placeholder.pdf',
+  resumeUrl:
+    'https://blobs.vusercontent.net/blob/Niranjan_V_Resume%20%281%29-qYWRcJDj431baPF9YImAvoNz5UOIhE.docx',
+  resumeHighlights: [
+    'Cybersecurity undergraduate seeking analyst and penetration testing opportunities.',
+    'Hands-on with VAPT, ethical hacking, application security, and network security.',
+    'Builder of AI-assisted endpoint protection, responsive web apps, and ESP32 IoT systems.',
+  ],
   tagline:
     'Securing intelligent systems and building the interfaces that run them.',
   about: [
@@ -230,5 +236,6 @@ export const nav = [
   { id: 'projects', label: 'Projects' },
   { id: 'journey', label: 'Journey' },
   { id: 'certificates', label: 'Certificates' },
+  { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ]

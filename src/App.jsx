@@ -17,6 +17,7 @@ import Journey from './components/Journey/Journey'
 import Milestones from './components/Milestones/Milestones'
 import Certificates from './components/Certificates/Certificates'
 import Education from './components/Education/Education'
+import Resume from './components/Resume/Resume'
 import GithubSection from './components/Github/GithubSection'
 import Contact from './components/Contact/Contact'
 import Footer from './components/Footer/Footer'
@@ -70,6 +71,7 @@ export default function App() {
         <Milestones />
         <Certificates />
         <Education />
+        <Resume />
         <GithubSection />
         <Contact />
       </main>

@@ -137,6 +137,11 @@ body {
 .hero-3d { perspective: 1200px; }
 .hero-scanline { height: 1px; background: rgb(var(--accent) / 0.16); box-shadow: 0 0 24px rgb(var(--accent) / 0.22); }
 .hero-visual { position: relative; height: min(72vw, 620px); min-height: 420px; display: grid; place-items: center; transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transition: transform 0.25s var(--ease-out); transform-style: preserve-3d; }
+.portrait-frame { position: absolute; right: 6%; top: 7%; width: min(27vw, 270px); height: min(38vw, 380px); min-width: 190px; min-height: 270px; overflow: hidden; border: 1px solid rgb(var(--accent) / 0.45); border-radius: 48% 48% 10px 10px; transform: translateZ(-20px) rotate(6deg); box-shadow: 18px 22px 0 rgb(var(--accent) / 0.08), 0 24px 80px rgb(0 0 0 / 0.32); background: rgb(var(--bg-elevated)); }
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: saturate(0.78) contrast(1.05); }
+.portrait-overlay { position: absolute; inset: 0; background: linear-gradient(150deg, rgb(var(--accent) / 0.16), transparent 45%, rgb(var(--bg) / 0.54)); mix-blend-mode: screen; }
+.portrait-tag { position: absolute; bottom: 12px; left: 14px; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.1em; color: rgb(var(--text)); background: rgb(var(--bg) / 0.76); padding: 6px 8px; }
+@media (max-width: 1023px) { .portrait-frame { right: 2%; width: 210px; height: 290px; } }
 .core-scene { position: relative; width: min(34vw, 350px); height: min(34vw, 350px); min-width: 250px; min-height: 250px; transform-style: preserve-3d; animation: core-float 8s ease-in-out infinite; }
 .core-cage { position: absolute; inset: 15%; transform-style: preserve-3d; transform: rotateX(60deg) rotateZ(45deg); animation: cage-turn 18s linear infinite; }
 .core-face { position: absolute; inset: 0; border: 1px solid rgb(var(--accent) / 0.65); background: rgb(var(--accent) / 0.035); box-shadow: inset 0 0 28px rgb(var(--accent) / 0.08), 0 0 18px rgb(var(--accent) / 0.06); }
@@ -148,3 +153,20 @@ body {
 @keyframes core-float { 0%, 100% { transform: translateY(0) rotateZ(0deg); } 50% { transform: translateY(-14px) rotateZ(2deg); } } @keyframes cage-turn { to { transform: rotateX(60deg) rotateZ(405deg); } } @keyframes orbit-one { to { transform: rotateX(68deg) rotateZ(378deg); } } @keyframes orbit-two { to { transform: rotateY(72deg) rotateZ(-388deg); } } @keyframes orbit-three { to { transform: rotateX(75deg) rotateY(372deg); } }
 @media (max-width: 1023px) { .hero-visual { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-visual, .core-scene, .core-cage, .orbit { animation: none; } }
+
+/* Resume case-study panel */
+.resume-panel {
+  border: 1px solid rgb(var(--border));
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgb(var(--bg-elevated)), rgb(var(--bg-card)) 60%, rgb(var(--accent) / 0.08));
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.18);
+}
+.resume-row {
+  border: 1px solid rgb(var(--border));
+  border-radius: 12px;
+  background: rgb(var(--bg) / 0.34);
+  transition: border-color 0.35s var(--ease-out), background-color 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+.resume-row:hover { border-color: rgb(var(--accent) / 0.5); background: rgb(var(--accent) / 0.06); }
+@media (prefers-reduced-motion: reduce) { .resume-row { transition: none; } }
+

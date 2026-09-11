@@ -60,7 +60,12 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }} className="hero-visual" style={{ '--tilt-x': `${tilt.x}deg`, '--tilt-y': `${tilt.y}deg` }} aria-label="Interactive 3D security core visualization">
+        <motion.div initial={{ opacity: 0, scale: 0.88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }} className="hero-visual" style={{ '--tilt-x': `${tilt.x}deg`, '--tilt-y': `${tilt.y}deg` }} aria-label="Interactive 3D security core visualization with Niranjan portrait">
+          <div className="portrait-frame">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-07-26%20at%2011.30.23%20AM-XtS36cl2Nqfe1hglea0QykFq3t5Fjg.jpeg" alt="Illustrated portrait of Niranjan in a navy suit" />
+            <div className="portrait-overlay" />
+            <span className="portrait-tag">IDENTITY / VERIFIED</span>
+          </div>
           <div className="core-shadow" />
           <div className="core-scene">
             <div className="orbit orbit-one"><span /></div>
